@@ -1,0 +1,142 @@
+{
+ "2002": {
+  "ok": true,
+  "issues": [],
+  "provinces": 81,
+  "max_row_sum_gap_pct": 0,
+  "max_page_pct_gap_pp": 0.0,
+  "max_national_gap_pp": 0.01,
+  "per_party_gap_pp": {
+   "AKP": 0.0,
+   "CHP": -0.0,
+   "DYP": 0.0,
+   "MHP": -0.0,
+   "GP": -0.0,
+   "OTHER": 0.01
+  },
+  "prov_valid_total": 31528783,
+  "national_valid_total": 31528783
+ },
+ "2007": {
+  "ok": true,
+  "issues": [],
+  "provinces": 81,
+  "max_row_sum_gap_pct": 0,
+  "max_page_pct_gap_pp": 0.07,
+  "max_national_gap_pp": 0.0,
+  "per_party_gap_pp": {
+   "AKP": 0.0,
+   "CHP": -0.0,
+   "MHP": 0.0,
+   "DP": -0.0,
+   "OTHER": -0.0
+  },
+  "prov_valid_total": 35049696,
+  "national_valid_total": 35049696
+ },
+ "2011": {
+  "ok": true,
+  "issues": [],
+  "provinces": 81,
+  "max_row_sum_gap_pct": 0,
+  "max_page_pct_gap_pp": 0.01,
+  "max_national_gap_pp": 0.0,
+  "per_party_gap_pp": {
+   "AKP": 0.0,
+   "CHP": -0.0,
+   "MHP": -0.0,
+   "IND": -0.0,
+   "OTHER": 0.0
+  },
+  "prov_valid_total": 42941763,
+  "national_valid_total": 42941763
+ },
+ "2015-06": {
+  "ok": true,
+  "issues": [],
+  "provinces": 81,
+  "max_row_sum_gap_pct": 0,
+  "max_page_pct_gap_pp": 0.01,
+  "max_national_gap_pp": 0.0,
+  "per_party_gap_pp": {
+   "AKP": 0.0,
+   "CHP": 0.0,
+   "MHP": 0.0,
+   "HDP": 0.0,
+   "OTHER": 0.0
+  },
+  "prov_valid_total": 46163243,
+  "national_valid_total": 46163243
+ },
+ "2015-11": {
+  "ok": false,
+  "issues": [
+   "source table inconsistent: listed party votes exceed the stated valid-vote total in 27 provinces",
+   "national share from provinces differs from page total by 1.31 pp"
+  ],
+  "provinces": 81,
+  "max_row_sum_gap_pct": 0,
+  "max_page_pct_gap_pp": 3.16,
+  "max_national_gap_pp": 1.31,
+  "per_party_gap_pp": {
+   "AKP": 0.67,
+   "CHP": 0.34,
+   "MHP": 0.16,
+   "HDP": 0.15,
+   "OTHER": -1.31
+  },
+  "prov_valid_total": 47207590,
+  "national_valid_total": 47840231
+ },
+ "2018": {
+  "ok": true,
+  "issues": [],
+  "provinces": 81,
+  "max_row_sum_gap_pct": 0,
+  "max_page_pct_gap_pp": 0.2,
+  "max_national_gap_pp": 0.0,
+  "per_party_gap_pp": {
+   "AKP": 0.0,
+   "CHP": -0.0,
+   "MHP": 0.0,
+   "HDP": 0.0,
+   "IYI": -0.0,
+   "OTHER": 0.0
+  },
+  "prov_valid_total": 50137175,
+  "national_valid_total": 50137175
+ },
+ "2023": {
+  "ok": true,
+  "issues": [],
+  "provinces": 81,
+  "max_row_sum_gap_pct": 0,
+  "max_page_pct_gap_pp": 0.01,
+  "max_national_gap_pp": 0.0,
+  "per_party_gap_pp": {
+   "AKP": 0.0,
+   "CHP": 0.0,
+   "MHP": 0.0,
+   "IYI": 0.0,
+   "HDP": 0.0,
+   "OTHER": -0.0
+  },
+  "prov_valid_total": 54442588,
+  "national_valid_total": 54442588
+ },
+ "2014-P": {
+  "ok": true,
+  "issues": [],
+  "provinces": 81,
+  "max_row_sum_gap_pct": 0,
+  "max_page_pct_gap_pp": 0.01,
+  "max_national_gap_pp": 0.01,
+  "per_party_gap_pp": {
+   "ERD": 0.0,
+   "IHS": 0.01,
+   "DEM": 0.0
+  },
+  "prov_valid_total": 40019352,
+  "national_valid_total": 40019352
+ }
+}

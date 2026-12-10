@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seçim Haritası — Türkiye genel seçimleri, il il</title>
+<meta name="description" content="Türkiye genel seçimlerinin (2002–2023) il bazında sonuçları: yıl kaydırıcısı, kazanan parti, oy oranı ve değişim haritaları.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#map-wrap" data-i18n="skip">Haritaya geç</a>
+<header class="top">
+  <div>
+    <h1 data-i18n="title">Seçim Haritası</h1>
+    <p class="sub" data-i18n="subtitle">Türkiye genel seçimleri, il il</p>
+  </div>
+  <button id="lang" type="button" class="btn" aria-label="Switch language to English">EN</button>
+</header>
+
+<main>
+<section class="controls" aria-label="Kontroller" data-i18n-aria="controls">
+  <div class="modes" role="radiogroup" aria-label="Harita türü" data-i18n-aria="modeLabel" id="modes">
+    <label><input type="radio" name="mode" value="winner" checked><span data-i18n="modeWinner">Kazanan</span></label>
+    <label><input type="radio" name="mode" value="share"><span data-i18n="modeShare">Oy oranı</span></label>
+    <label><input type="radio" name="mode" value="swing"><span data-i18n="modeSwing">Değişim</span></label>
+  </div>
+
+  <div class="slider-row" id="slider-row">
+    <button id="play" type="button" class="btn play" aria-pressed="false" data-i18n-aria="play" aria-label="Oynat">
+      <span id="play-ico" aria-hidden="true">▶</span>
+    </button>
+    <div class="slider-col">
+      <label for="year" class="sr" data-i18n="electionSlider">Seçim</label>
+      <input id="year" type="range" min="0" max="0" step="1" value="0" aria-valuetext="">
+      <ol id="ticks" class="ticks"></ol>
+    </div>
+  </div>
+
+  <div class="selects">
+    <label id="party-wrap" hidden><span data-i18n="party">Parti</span>
+      <select id="party"></select></label>
+    <label id="swingA-wrap" hidden><span data-i18n="swingFrom">Karşılaştırılan seçim</span>
+      <select id="swingA"></select></label>
+    <label class="search"><span data-i18n="search">İl ara</span>
+      <input id="search" type="search" list="provlist" autocomplete="off" placeholder="örn. Van" data-i18n-ph="searchPh">
+      <datalist id="provlist"></datalist></label>
+  </div>
+  <p id="mode-help" class="help" aria-live="polite"></p>
+</section>
+
+<section class="stage">
+  <div id="map-wrap" class="map-wrap">
+    <h2 id="map-title" class="map-title" aria-live="polite"></h2>
+    <p id="quick" class="quick" aria-hidden="true"></p>
+    <svg id="map" viewBox="0 0 1000 470" role="group" aria-labelledby="map-title" preserveAspectRatio="xMidYMid meet">
+      <defs id="defs"></defs>
+      <g id="provs"></g>
+    </svg>
+    <div id="legend" class="legend"></div>
+  </div>
+
+  <aside class="side">
+    <div class="card">
+      <h2 data-i18n="national">Ülke geneli</h2>
+      <div id="nat-bar" class="natbar" role="img"></div>
+      <ul id="nat-list" class="natlist"></ul>
+    </div>
+    <div class="card" id="detail" aria-live="polite">
+      <h2 data-i18n="province">İl sonucu</h2>
+      <div id="detail-body"></div>
+    </div>
+  </aside>
+</section>
+
+<section class="notes card">
+  <h2 data-i18n="notesH">Notlar</h2>
+  <ul id="notes"></ul>
+</section>
+</main>
+
+<footer>
+  <p><span data-i18n="source">Kaynak: Wikipedia (CC BY-SA), YSK sonuçlarından derlenmiştir</span>.
+    <span data-i18n="geo">Sınırlar: geoBoundaries (OpenStreetMap, CC BY-SA 2.0 / ODbL).</span></p>
+  <p>Made with Claude · <a href="https://tugrulcan.com/" rel="noopener">tugrulcan.com</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
