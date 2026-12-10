@@ -6,6 +6,7 @@ Elections that fail validation are left out and reported."""
 import json, re, os, time, unicodedata, datetime
 from bs4 import BeautifulSoup
 from wp import fetch
+import sub as SUBP
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 PROV = json.load(open(os.path.join(ROOT, 'data', 'provinces.json'), encoding='utf8'))
@@ -142,6 +143,83 @@ def validate(keys, prov, nat):
                         per_party_gap_pp=per, prov_valid_total=int(tv), national_valid_total=int(nat['valid']))
 
 
+# Province sub-pages ("Adana'da 2007 Türkiye genel seçimleri") carry full per-party tables incl. customs votes.
+SUB_SUFFIX = {'2002': '2002 Türkiye genel seçimleri', '2007': '2007 Türkiye genel seçimleri',
+              '2015-11': 'Kasım 2015 Türkiye genel seçimleri'}
+SUB_RULES = [  # (regex on "abbr + full name", key)
+    (r'(?i)\(bağımsız\)|^(BĞMSZ|bağımsız\(lar\)|diğer bağımsızlar|bağımsız aday)', 'IND'),
+    (r'Adalet ve Kalkınma', 'AKP'), (r'Cumhuriyet Halk', 'CHP'), (r'Milliyetçi Hareket', 'MHP'),
+    (r'Halkların Demokratik', 'HDP'), (r'Doğru Yol', 'DYP'), (r'Genç Parti', 'GP'),
+    (r'Demokratik Halk Partisi', 'DEHAP'), (r'Anavatan', 'ANAP'), (r'Saadet', 'SP'),
+    (r'Demokrat Parti', 'DP'), (r'İYİ Parti', 'IYI')]
+RAW_KEY = lambda full: next((k for rx, k in SUB_RULES if re.search(rx, full)), 'OTHER')
+MIN_SHARE = 2.0  # parties below this national share (except independents) are folded into "Diğer"
+
+
+RESIDUALS = {}
+
+
+def parse_sub_election(eid):
+    suffix = SUB_SUFFIX[eid]
+    titles = SUBP.existing(SUBP.titles_for(PROV, suffix), suffix)
+    missing = [PROV[int(c) - 1]['name'] for c, t in titles.items() if not t]
+    if missing:
+        raise RuntimeError(f'{eid}: sub-pages missing for {missing}')
+    raw = {}
+    for c, t in titles.items():
+        time.sleep(0.6)
+        raw[int(c)] = SUBP.parse_sub(t)
+    nat_votes = {}
+    for rows, tot in raw.values():
+        for name, full, v in rows:
+            k = RAW_KEY(name + ' ' + full)
+            nat_votes[k] = nat_votes.get(k, 0) + v
+    ntot = sum(nat_votes.values())
+    keep = [k for k, v in nat_votes.items() if k != 'OTHER' and (k == 'IND' or v / ntot * 100 >= MIN_SHARE)]
+    keys = sorted(keep, key=lambda k: -nat_votes[k]) + ['OTHER']
+    prov = {}
+    rowgap = 0
+    for c, (rows, tot) in raw.items():
+        v = {k: 0 for k in keys}
+        for name, full, x in rows:
+            k = RAW_KEY(name + ' ' + full)
+            v[k if k in keep else 'OTHER'] += x
+        gap = (tot - sum(v.values())) / tot * 100
+        if gap > 0:   # rows listed on the page do not add up to its own total: remainder is shown as "Diğer"
+            v['OTHER'] += tot - sum(v.values())
+            if gap > 0.05: RESIDUALS.setdefault(eid, {})[PROV[c - 1]['name']] = round(gap, 2)
+        else:         # stated total smaller than the listed rows (page typo): trust the rows
+            tot = sum(v.values())
+        rowgap = max(rowgap, abs(gap))
+        prov[c] = {'valid': tot, 'v': v, 'pagepct': None}
+    return keys, prov, rowgap
+
+
+def validate_sub(keys, prov, rowgap, ref_keys, ref_prov, ref_nat):
+    issues = []
+    if set(prov) != set(range(1, 82)): issues.append(f'{len(prov)} provinces (need 81)')
+    if rowgap > 5: issues.append(f'row sum differs from stated total by {rowgap:.3f}%')
+    tv = sum(p['valid'] for p in prov.values())
+    fold = lambda k: k if k in ref_keys else 'OTHER'
+    worst_nat = 0; per = {}
+    for rk in ref_keys:
+        mine = sum(p['v'][k] for p in prov.values() for k in keys if fold(k) == rk) / tv * 100
+        per[rk] = round(mine - ref_nat['pct'][rk], 2); worst_nat = max(worst_nat, abs(per[rk]))
+    if worst_nat > 1.0: issues.append(f'national share differs from page total row by {worst_nat:.2f} pp')
+    worst_prov = 0
+    for c, p in prov.items():
+        rp = ref_prov[c]['pagepct']
+        if rp:
+            for rk in ref_keys:
+                if rk == 'OTHER': continue
+                mine = sum(p['v'][k] for k in keys if fold(k) == rk) / p['valid'] * 100
+                worst_prov = max(worst_prov, abs(mine - rp[rk]))
+    if worst_prov > 0.5: issues.append(f'province shares differ from the main page table by {worst_prov:.2f} pp')
+    return issues, dict(provinces=len(prov), max_row_sum_gap_pct=round(rowgap, 4), max_page_pct_gap_pp=round(worst_prov, 2),
+                        max_national_gap_pp=round(worst_nat, 2), per_party_gap_pp=per, prov_valid_total=int(tv),
+                        national_valid_total=int(ref_nat['valid']), source='province sub-pages')
+
+
 def main():
     out = {'generated': datetime.date.today().isoformat(), 'elections': [], 'excluded': {}}
     report = {}
@@ -149,7 +227,15 @@ def main():
         try:
             time.sleep(1)
             keys, prov, nat = parse(eid, page, layout)
-            issues, info = validate(keys, prov, nat)
+            if eid in SUB_SUFFIX:  # richer per-party data from province sub-pages; main table is the cross-check
+                rkeys, rprov, rnat = keys, prov, nat
+                keys, prov, rowgap = parse_sub_election(eid)
+                issues, info = validate_sub(keys, prov, rowgap, rkeys, rprov, rnat)
+                info['unlisted_remainder_pct_by_province'] = RESIDUALS.get(eid, {})
+                nat = {'valid': sum(p['valid'] for p in prov.values()), 'v': {k: sum(p['v'][k] for p in prov.values()) for k in keys}}
+                nat['pct'] = {k: nat['v'][k] / nat['valid'] * 100 for k in keys}
+            else:
+                issues, info = validate(keys, prov, nat)
         except Exception as e:  # noqa
             issues, info = [f'parse error: {e}'], {}
         report[eid] = {'ok': not issues, 'issues': issues, **info}

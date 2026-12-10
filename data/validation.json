@@ -3,7 +3,7 @@
   "ok": true,
   "issues": [],
   "provinces": 81,
-  "max_row_sum_gap_pct": 0,
+  "max_row_sum_gap_pct": 0.0017,
   "max_page_pct_gap_pp": 0.0,
   "max_national_gap_pp": 0.01,
   "per_party_gap_pp": {
@@ -15,24 +15,34 @@
    "OTHER": 0.01
   },
   "prov_valid_total": 31528783,
-  "national_valid_total": 31528783
+  "national_valid_total": 31528783,
+  "source": "province sub-pages",
+  "unlisted_remainder_pct_by_province": {}
  },
  "2007": {
   "ok": true,
   "issues": [],
   "provinces": 81,
-  "max_row_sum_gap_pct": 0,
-  "max_page_pct_gap_pp": 0.07,
-  "max_national_gap_pp": 0.0,
+  "max_row_sum_gap_pct": 3.6307,
+  "max_page_pct_gap_pp": 0.49,
+  "max_national_gap_pp": 0.1,
   "per_party_gap_pp": {
-   "AKP": 0.0,
+   "AKP": -0.0,
    "CHP": -0.0,
-   "MHP": 0.0,
-   "DP": -0.0,
-   "OTHER": -0.0
+   "MHP": -0.0,
+   "DP": 0.1,
+   "OTHER": -0.09
   },
-  "prov_valid_total": 35049696,
-  "national_valid_total": 35049696
+  "prov_valid_total": 35055347,
+  "national_valid_total": 35049696,
+  "source": "province sub-pages",
+  "unlisted_remainder_pct_by_province": {
+   "Bitlis": 3.63,
+   "Denizli": 0.09,
+   "Van": 1.11,
+   "Kırıkkale": 0.85,
+   "Şırnak": 0.07
+  }
  },
  "2011": {
   "ok": true,
@@ -69,24 +79,23 @@
   "national_valid_total": 46163243
  },
  "2015-11": {
-  "ok": false,
-  "issues": [
-   "source table inconsistent: listed party votes exceed the stated valid-vote total in 27 provinces",
-   "national share from provinces differs from page total by 1.31 pp"
-  ],
+  "ok": true,
+  "issues": [],
   "provinces": 81,
-  "max_row_sum_gap_pct": 0,
-  "max_page_pct_gap_pp": 3.16,
-  "max_national_gap_pp": 1.31,
+  "max_row_sum_gap_pct": 0.6867,
+  "max_page_pct_gap_pp": 0.31,
+  "max_national_gap_pp": 0,
   "per_party_gap_pp": {
-   "AKP": 0.67,
-   "CHP": 0.34,
-   "MHP": 0.16,
-   "HDP": 0.15,
-   "OTHER": -1.31
+   "AKP": 0.0,
+   "CHP": -0.0,
+   "MHP": 0.0,
+   "HDP": 0.0,
+   "OTHER": -0.0
   },
-  "prov_valid_total": 47207590,
-  "national_valid_total": 47840231
+  "prov_valid_total": 47840139,
+  "national_valid_total": 47840231,
+  "source": "province sub-pages",
+  "unlisted_remainder_pct_by_province": {}
  },
  "2018": {
   "ok": true,

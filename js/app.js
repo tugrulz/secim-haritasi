@@ -224,8 +224,9 @@
 
   function renderNotes() {
     const e = cur(); const n = [T('colorNote')];
-    if (E.some((x) => x.parties.includes('OTHER'))) n.push(T('otherNote'));
+    if (E.some((x) => Object.values(x.provinces).some((p) => p.winner === 'OTHER'))) n.push(T('otherNote'));
     n.push(T('hdpNote'));
+    if (E.some((x) => x.parties.includes('IND'))) n.push(T('indNote'));
     if (E.some((x) => x.type === 'pres')) n.push(T('presNote'));
     const ex = Object.keys(DATA.excluded || {}); if (ex.length) n.push(T('excludedNote', ex.map((i) => (ELECTION_META[i] ? elLabel(i) : i)).join(', ')));
     n.push(T('turnoutNote'));
